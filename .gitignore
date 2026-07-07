@@ -1,0 +1,11 @@
+# Bí mật — không bao giờ đưa lên GitHub
+.env
+tokens.json
+
+# Dữ liệu khách hàng
+khach_hang.csv
+khach_zalo.json
+
+# Rác Python
+__pycache__/
+*.pyc
