@@ -33,10 +33,20 @@ import zalo_api
 app = Flask(__name__)
 
 
+# Mã xác thực domain với Zalo (lấy từ trang Xác thực domain trên developers.zalo.me)
+ZALO_VERIFY_CODE = os.environ.get(
+    "ZALO_VERIFY_CODE", "SFEdEAV5BYvEoRiFjFzhBbxJ-0gofI9MC30n")
+
+
 @app.route("/", methods=["GET"])
 def trang_chu():
-    """Trang kiểm tra sức khoẻ — Render và UptimeRobot sẽ gọi vào đây."""
-    return "Chatbot Zalo Nhung Huou Bo Da dang chay", 200
+    """Trang kiểm tra sức khoẻ — Render, UptimeRobot và Zalo (xác thực domain)
+    sẽ gọi vào đây."""
+    return (
+        "<html><head>"
+        f'<meta name="zalo-platform-site-verification" content="{ZALO_VERIFY_CODE}" />'
+        "</head><body>Chatbot Zalo Nhung Huou Bo Da dang chay</body></html>"
+    ), 200
 
 
 @app.route("/webhook", methods=["GET"])
